@@ -1,5 +1,6 @@
 """Interface Pygame do jogo Matemática em Movimento."""
 
+import asyncio
 import math
 import sys
 
@@ -413,13 +414,14 @@ def abrir_imagem(caminho):
     return pygame.image.load(str(caminho)).convert_alpha()
 
 
-def executar_jogo(jogo):
+async def executar_jogo(jogo):
     while jogo['deve_continuar']:
         tempo_decorrido = jogo['relogio'].tick(QUADROS_POR_SEGUNDO) / 1000.0
         # Atualiza o prazo antes de processar as respostas recebidas no quadro.
         jogo['controlador'].tela_atual().atualizar(tempo_decorrido)
         tratar_eventos(jogo)
         desenhar_tela(jogo)
+        await asyncio.sleep(0)
     pygame.quit()
 
 
@@ -1064,9 +1066,9 @@ def obter_fonte(jogo, tamanho):
 def desenhar_imagem_centralizada(jogo, imagem, centro):
     jogo['tela_base'].blit(imagem, imagem.get_rect(center=centro))
 
-def principal():
+async def principal():
     try:
-        executar_jogo(preparar_jogo())
+        await executar_jogo(preparar_jogo())
     except (FileNotFoundError, pygame.error) as erro:
         print(f"Não foi possível iniciar o jogo: {erro}", file=sys.stderr)
         return 1
@@ -1074,4 +1076,4 @@ def principal():
 
 
 if __name__ == "__main__":
-    raise SystemExit(principal())
+    asyncio.run(principal())

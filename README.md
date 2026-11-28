@@ -35,6 +35,27 @@ Matemática em Movimento é um jogo educativo desenvolvido em Python com Pygame.
 
 Para jogar novamente, abra o terminal na mesma pasta e repita apenas o último comando. Mantenha as pastas `telas/` e `audio/` ao lado de `main.py`, pois o jogo carrega as imagens e os sons delas.
 
+## Executar e publicar na web
+
+O jogo pode ser convertido para WebAssembly com Pygbag e publicado no GitHub Pages, sem exigir instalação no computador do usuário.
+
+```powershell
+py -3.11 -m pip install pygbag
+pygbag --build --ume_block=0 .
+```
+
+O resultado será criado em `build/web/`. A pasta pode ser enviada para um provedor de hospedagem estática. Este repositório inclui um fluxo do GitHub Actions que publica automaticamente essa pasta no GitHub Pages sempre que houver alterações na branch `main`.
+
+Para usar um domínio próprio:
+
+1. Registre o domínio em um provedor de DNS.
+2. No GitHub, abra **Settings → Pages** e configure o domínio personalizado.
+3. Para `jogomatematico.com.br`, configure os registros `A` do domínio com `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153`.
+4. Opcionalmente, adicione os registros `AAAA` oficiais do GitHub Pages para IPv6.
+5. O arquivo `CNAME` deste repositório já contém `jogomatematico.com.br` e é incluído automaticamente na publicação.
+
+O DNS pode levar algumas horas para propagar. A publicação não inclui o arquivo `CNAME` automaticamente porque o domínio escolhido ainda não foi informado.
+
 Se o terminal não reconhecer `py -3.11` ou `python3.11`, confira a instalação do Python. No Windows, se `python --version` mostrar Python 3.11, também é possível criar o ambiente com `python -m venv .venv`.
 
 ## Estrutura do projeto
