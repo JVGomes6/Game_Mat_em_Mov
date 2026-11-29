@@ -299,6 +299,31 @@ def caminho_do_arquivo(caminho_relativo):
     return PASTA_DO_JOGO / caminho_relativo
 
 
+def ocupar_viewport_no_navegador():
+    if sys.platform != "emscripten":
+        return
+
+    import platform
+
+    estilo = platform.document.createElement("style")
+    estilo.textContent = """
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #canvas.emscripten {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+        }
+    """
+    platform.document.head.appendChild(estilo)
+
+
 def preparar_jogo():
     jogo = {}
     # A superfície base usa a resolução das artes e é redimensionada na apresentação.
@@ -306,6 +331,7 @@ def preparar_jogo():
     pygame.init()
     pygame.mixer.init()
     jogo['janela'] = pygame.display.set_mode(TAMANHO_DA_JANELA, pygame.RESIZABLE)
+    ocupar_viewport_no_navegador()
     pygame.display.set_caption(TITULO_DO_JOGO)
     jogo['tela_base'] = pygame.Surface((LARGURA, ALTURA))
     jogo['relogio'] = pygame.time.Clock()
