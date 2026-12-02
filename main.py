@@ -316,9 +316,12 @@ def ocupar_viewport_no_navegador():
 
         #canvas.emscripten {
             position: fixed !important;
-            inset: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
+            inset: auto !important;
+            top: 50% !important;
+            left: 50% !important;
+            width: min(100vw, 177.7778vh) !important;
+            height: min(100vh, 56.25vw) !important;
+            transform: translate(-50%, -50%) !important;
         }
     """
     platform.document.head.appendChild(estilo)
@@ -327,7 +330,7 @@ def ocupar_viewport_no_navegador():
 def preparar_jogo():
     jogo = {}
     # A superfície base usa a resolução das artes e é redimensionada na apresentação.
-    pygame.mixer.pre_init(size=-16, allowedchanges=0)
+    pygame.mixer.pre_init(size=-16, buffer=2048, allowedchanges=0)
     pygame.init()
     pygame.mixer.init()
     jogo['janela'] = pygame.display.set_mode(TAMANHO_DA_JANELA, pygame.RESIZABLE)

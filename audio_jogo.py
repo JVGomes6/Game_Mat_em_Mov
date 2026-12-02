@@ -14,7 +14,9 @@ def carregar_audio():
     pygame.mixer.set_num_channels(8)
     for nome, caminho in ARQUIVOS_DE_EFEITOS.items():
         audio[nome] = carregar_som(caminho)
+        audio[nome].set_volume(0.5)
     audio['canal_trilha'] = pygame.mixer.Channel(0)
+    audio['canal_trilha'].set_volume(0.35)
     audio['trechos'] = preparar_trilha()
     frequencia, _, canais = pygame.mixer.get_init()
     audio['frequencia'] = frequencia
