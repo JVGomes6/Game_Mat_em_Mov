@@ -79,17 +79,17 @@ ARQUIVOS_DE_IMAGEM = {
 
 # Os trechos são listados na ordem das fases da questão.
 ARQUIVOS_DA_TRILHA = (
-    "audio/1-10segundos.ogg",
-    "audio/11-20segundos.ogg",
-    "audio/21-30segundos.ogg",
+    "audio/audioOgg/1-10segundos.ogg",
+    "audio/audioOgg/11-20segundos.ogg",
+    "audio/audioOgg/21-30segundos.ogg",
 )
 
 
 ARQUIVOS_DE_EFEITOS = {
-    "clique": "audio/clique no botão.ogg",
-    "acerto": "audio/acertou a conta.ogg",
-    "erro": "audio/errou a conta.ogg",
-    "resultado": "audio/resultados de acertos e erros.ogg",
+    "clique": "audio/audioOgg/clique-no-botão.ogg",
+    "acerto": "audio/audioOgg/acertou-a-conta.ogg",
+    "erro": "audio/audioOgg/errou-a-conta.ogg",
+    "resultado": "audio/audioOgg/resultados-de-acertos-e-erros.ogg",
 }
 
 CAMINHO_DO_MILHO = "telas/telaJogo/milho.png"

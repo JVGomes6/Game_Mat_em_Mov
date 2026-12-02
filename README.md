@@ -54,7 +54,9 @@ Após clonar o repositório ou extrair o ZIP, a pasta do projeto deve ter esta e
 
 ```text
 Game_Mat_em_Mov/
-├── audio/                         # Trilha e efeitos sonoros
+├── audio/
+│   ├── audioOgg/                  # Trilha e efeitos sonoros usados pelo jogo
+│   └── audioMp3/                  # Cópias dos áudios em MP3
 ├── telas/
 │   ├── telaStart/                 # Menu inicial
 │   ├── telaMod/                   # Seleção de modo
