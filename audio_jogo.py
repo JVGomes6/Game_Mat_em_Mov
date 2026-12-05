@@ -46,7 +46,7 @@ def tocar_erro(audio):
     pygame.mixer.Channel(3).play(audio['erro'])
 
 
-# Reamostra os trechos para a duração de cada fase e preserva o PCM para reposicionar a reprodução.
+# Ajusta a duração sem alterar o tom: corta o excesso e completa o restante com silêncio.
 def preparar_trilha():
     frequencia, _, canais = pygame.mixer.get_init()
     quadros_por_trecho = SEGUNDOS_POR_FASE * frequencia
@@ -54,29 +54,21 @@ def preparar_trilha():
     trechos = []
     for caminho in ARQUIVOS_DA_TRILHA:
         amostras_originais = array("h", carregar_som(caminho).get_raw())
-        ultimo_quadro = len(amostras_originais) // canais - 1
-        passo = ultimo_quadro / (quadros_por_trecho - 1)
-        trecho = array("h")
-        for quadro in range(quadros_por_trecho):
-            posicao = quadro * passo
-            esquerda = min(int(posicao), ultimo_quadro - 1)
-            fracao = posicao - esquerda
-            indice = esquerda * canais
-            # A interpolação linear é feita separadamente em cada canal.
-            for canal in range(canais):
-                primeiro = amostras_originais[indice + canal]
-                segundo = amostras_originais[indice + canal + canais]
-                trecho.append(round(primeiro + (segundo - primeiro) * fracao))
-        # Aplica transições de volume nas extremidades para reduzir descontinuidades.
-        for quadro in range(quadros_de_transicao):
-            volume = quadro / quadros_de_transicao
+        quadros_originais = len(amostras_originais) // canais
+        quadros_validos = min(quadros_originais, quadros_por_trecho)
+        amostras = amostras_originais[:quadros_por_trecho * canais]
+        amostras.extend([0] * (quadros_por_trecho * canais - len(amostras)))
+        quadros_de_fade = min(quadros_de_transicao, quadros_validos // 2)
+        # Aplica fade ao áudio real, não ao silêncio adicionado após trechos curtos.
+        for quadro in range(quadros_de_fade):
+            volume = quadro / quadros_de_fade
             for canal in range(canais):
                 inicio = quadro * canais + canal
-                fim = (quadros_por_trecho - 1 - quadro) * canais + canal
-                trecho[inicio] = round(trecho[inicio] * volume)
-                trecho[fim] = round(trecho[fim] * volume)
-        amostras = trecho.tobytes()
-        trechos.append((pygame.mixer.Sound(buffer=amostras), amostras))
+                fim = (quadros_validos - 1 - quadro) * canais + canal
+                amostras[inicio] = round(amostras[inicio] * volume)
+                amostras[fim] = round(amostras[fim] * volume)
+        dados_pcm = amostras.tobytes()
+        trechos.append((pygame.mixer.Sound(buffer=dados_pcm), dados_pcm))
     return trechos
 
 
